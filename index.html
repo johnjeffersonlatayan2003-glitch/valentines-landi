@@ -1,0 +1,96 @@
+<body>
+
+    <!-- FIRST PAGE -->
+    <div id="page1">
+        <h2>Write a message 💌</h2>
+
+        <textarea id="userMessage"
+            placeholder="Type your message here..."></textarea>
+
+        <br>
+
+        <button id="nextButton">NEXT</button>
+    </div>
+
+    <!-- SECOND PAGE -->
+    <div id="page2">
+        <div id="content">
+            <p id="displayMessage"></p>
+
+            <h2 id="question">Do U Still Hate Me?</h2>
+
+            <button id="yesButton">YES</button>
+            <button id="noButton">NO</button>
+
+            <p id="message"></p>
+        </div>
+    </div>
+
+    <script>
+        var noClickCount = 0;
+
+        document.getElementById('nextButton').addEventListener('click', function() {
+            var message = document.getElementById('userMessage').value;
+
+            if (message.trim() === '') {
+                message = 'I have something to ask you...';
+            }
+
+            document.getElementById('displayMessage').innerText = message;
+
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+        });
+
+        document.getElementById('noButton').addEventListener('click', function() {
+            noClickCount++;
+
+            if (noClickCount == 1) {
+                document.getElementById('yesButton').style.fontSize = '30px';
+            } else if (noClickCount == 2) {
+                this.style.fontSize = '10px';
+                document.getElementById('yesButton').style.fontSize = '40px';
+            } else if (noClickCount == 3) {
+                document.getElementById('yesButton').style.fontSize = '90px';
+                this.style.fontSize = '7px';
+            } else if (noClickCount >= 4 && noClickCount < 15) {
+                this.style.position = 'absolute';
+                this.style.left = Math.random() * window.innerWidth + 'px';
+                this.style.top = Math.random() * window.innerHeight + 'px';
+
+                if (noClickCount >= 10) {
+                    document.getElementById('message').innerText = 'Are you sure?';
+                }
+            } else if (noClickCount == 15) {
+                document.getElementById('message').innerText =
+                    'Oh No! You broke the button :c';
+
+                this.disabled = true;
+                this.style.backgroundColor = '#ddd';
+                this.style.color = '#666';
+            }
+        });
+
+        document.getElementById('yesButton').addEventListener('click', function() {
+            document.getElementById('question').innerText =
+                'SEE U IN WEDNESDAY?';
+
+            for (var i = 0; i < 100; i++) {
+                var heart = document.createElement('div');
+
+                heart.className = 'heart';
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.animationDuration =
+                    Math.random() * 2 + 3 + 's';
+                heart.style.animationDelay =
+                    Math.random() * 2 + 's';
+
+                document.body.appendChild(heart);
+            }
+
+            document.getElementById('yesButton').style.display = 'none';
+            document.getElementById('noButton').style.display = 'none';
+        });
+    </script>
+
+</body>
